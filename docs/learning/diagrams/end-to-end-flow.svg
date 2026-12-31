@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="780" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="50" y="42" font-size="22" font-weight="700" fill="#0F172A">End-to-End Execution Flow: GridSearchCV(Pipeline(StandardScaler, Ridge))</text>
+  <text x="50" y="64" font-size="13" fill="#475569">Cross-validation hyperparameter search (Phase A) followed by prediction on new samples (Phase B)</text>
+
+  <!-- Phase A Container -->
+  <rect x="50" y="84" width="1100" height="492" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="72" y="110" font-size="14" font-weight="700" fill="#115E59">Phase A: Model Selection &amp; Cross-Validation — search.fit(X, y)</text>
+
+  <!-- Row 1 (L -> R): Boxes 1, 2, 3 -->
+  <rect x="75" y="130" width="310" height="92" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="230" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="230" dy="0">1. Search Fit</tspan>
+    <tspan x="230" dy="20" font-size="13" font-weight="600" fill="#0F172A">BaseSearchCV.fit()</tspan>
+    <tspan x="230" dy="18" font-size="12" font-weight="400" fill="#475569">params &amp; check_cv</tspan>
+  </text>
+
+  <line x1="385" y1="176" x2="441" y2="176" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="445" y="130" width="310" height="92" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="600" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="600" dy="0">2. Grid Dispatch</tspan>
+    <tspan x="600" dy="20" font-size="13" font-weight="600" fill="#0F172A">_run_search()</tspan>
+    <tspan x="600" dy="18" font-size="12" font-weight="400" fill="#475569">Parallel + delayed</tspan>
+  </text>
+
+  <line x1="755" y1="176" x2="811" y2="176" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="815" y="130" width="310" height="92" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="970" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="970" dy="0">3. Fold Worker</tspan>
+    <tspan x="970" dy="20" font-size="13" font-weight="600" fill="#0F172A">_fit_and_score()</tspan>
+    <tspan x="970" dy="18" font-size="12" font-weight="400" fill="#475569">clone &amp; _safe_split</tspan>
+  </text>
+
+  <!-- Vertical Arrow 3 -> 4 -->
+  <line x1="970" y1="222" x2="970" y2="274" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="905" y="238" width="130" height="18" rx="4" fill="#FFFFFF"/>
+  <text x="970" y="251" text-anchor="middle" font-size="11" fill="#334155">calls estimator.fit</text>
+
+  <!-- Row 2 (R -> L): Boxes 4, 5, 6 -->
+  <rect x="815" y="278" width="310" height="92" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="970" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="970" dy="0">4. Pipeline Fit</tspan>
+    <tspan x="970" dy="20" font-size="13" font-weight="600" fill="#0F172A">Pipeline._fit()</tspan>
+    <tspan x="970" dy="18" font-size="12" font-weight="400" fill="#475569">route &amp; cache</tspan>
+  </text>
+
+  <line x1="815" y1="324" x2="759" y2="324" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="445" y="278" width="310" height="92" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="600" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#1E40AF">
+    <tspan x="600" dy="0">5. Scale Data</tspan>
+    <tspan x="600" dy="20" font-size="13" font-weight="600" fill="#0F172A">StandardScaler</tspan>
+    <tspan x="600" dy="18" font-size="12" font-weight="400" fill="#475569">validate &amp; scale</tspan>
+  </text>
+
+  <line x1="445" y1="324" x2="389" y2="324" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="75" y="278" width="310" height="92" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="230" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#1E40AF">
+    <tspan x="230" dy="0">6. Fit Predictor</tspan>
+    <tspan x="230" dy="20" font-size="13" font-weight="600" fill="#0F172A">Ridge.fit()</tspan>
+    <tspan x="230" dy="18" font-size="12" font-weight="400" fill="#475569">solver sets coef_</tspan>
+  </text>
+
+  <!-- Vertical Arrow 6 -> 7 -->
+  <line x1="230" y1="370" x2="230" y2="422" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="160" y="386" width="140" height="18" rx="4" fill="#FFFFFF"/>
+  <text x="230" y="399" text-anchor="middle" font-size="11" fill="#334155">returns fitted Pipeline</text>
+
+  <!-- Row 3 (L -> R): Boxes 7, 8 -->
+  <rect x="75" y="426" width="480" height="92" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="315" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="315" dy="0">7. Fold Scoring</tspan>
+    <tspan x="315" dy="20" font-size="13" font-weight="600" fill="#0F172A">_score(X_test, y_test)</tspan>
+    <tspan x="315" dy="18" font-size="12" font-weight="400" fill="#475569">computes test_scores &amp; timings</tspan>
+  </text>
+
+  <line x1="555" y1="472" x2="641" y2="472" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="645" y="426" width="480" height="92" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="885" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="885" dy="0">8. Select &amp; Refit</tspan>
+    <tspan x="885" dy="20" font-size="13" font-weight="600" fill="#0F172A">_format_results() &amp; best_estimator_</tspan>
+    <tspan x="885" dy="18" font-size="12" font-weight="400" fill="#475569">refits best Pipeline on full (X, y)</tspan>
+  </text>
+
+  <!-- Runtime Guard Note -->
+  <text x="75" y="554" font-size="12" fill="#92400E" font-weight="600">Active throughout Phase A:</text>
+  <text x="255" y="554" font-size="12" fill="#475569">@_fit_context validates parameters; Parallel propagates thread-local config; CallbackContext fires FitCallback hooks.</text>
+
+  <!-- Phase B Container -->
+  <rect x="50" y="598" width="1100" height="146" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="72" y="624" font-size="14" font-weight="700" fill="#1E40AF">Phase B: Inference Flow — search.predict(X_new)</text>
+
+  <!-- Row 4 (L -> R): Boxes 9, 10, 11, 12 -->
+  <rect x="75" y="642" width="232" height="82" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="191" y="665" text-anchor="middle" font-size="13" font-weight="700" fill="#115E59">
+    <tspan x="191" dy="0">9. Search Predict</tspan>
+    <tspan x="191" dy="18" font-size="12" font-weight="600" fill="#0F172A">BaseSearchCV</tspan>
+    <tspan x="191" dy="17" font-size="11" font-weight="400" fill="#475569">check_is_fitted</tspan>
+  </text>
+
+  <line x1="307" y1="683" x2="343" y2="683" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="347" y="642" width="232" height="82" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="463" y="665" text-anchor="middle" font-size="13" font-weight="700" fill="#115E59">
+    <tspan x="463" dy="0">10. Pipeline Step</tspan>
+    <tspan x="463" dy="18" font-size="12" font-weight="600" fill="#0F172A">Pipeline.predict()</tspan>
+    <tspan x="463" dy="17" font-size="11" font-weight="400" fill="#475569">chains transforms</tspan>
+  </text>
+
+  <line x1="579" y1="683" x2="615" y2="683" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="619" y="642" width="232" height="82" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="735" y="665" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">
+    <tspan x="735" dy="0">11. Scale Input</tspan>
+    <tspan x="735" dy="18" font-size="12" font-weight="600" fill="#0F172A">StandardScaler</tspan>
+    <tspan x="735" dy="17" font-size="11" font-weight="400" fill="#475569">reset=False</tspan>
+  </text>
+
+  <line x1="851" y1="683" x2="887" y2="683" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="891" y="642" width="234" height="82" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="1008" y="665" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">
+    <tspan x="1008" dy="0">12. Linear Score</tspan>
+    <tspan x="1008" dy="18" font-size="12" font-weight="600" fill="#0F172A">LinearModel</tspan>
+    <tspan x="1008" dy="17" font-size="11" font-weight="400" fill="#475569">Xt @ coef_ + b</tspan>
+  </text>
+</svg>

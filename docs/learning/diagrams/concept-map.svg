@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="760" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="55" y="42" font-size="22" font-weight="700" fill="#0F172A">scikit-learn Core Technical Concept Map</text>
+  <text x="55" y="64" font-size="13" fill="#475569">Relationships among the BaseEstimator hub, mixins, tags, validation, routing, configuration, and compute</text>
+
+  <!-- ==================== 9 FOCUSED BOXES (3x3 Grid) ==================== -->
+  <!-- Columns: x=55..365 (cx=210), x=445..755 (cx=600), x=835..1145 (cx=990) -->
+  <!-- Rows:    y=95..215, y=315..445, y=555..685 -->
+
+  <!-- Row 1, Col 1: Role Mixins -->
+  <rect x="55" y="95" width="310" height="120" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="210" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#1E40AF">
+    <tspan x="210" dy="0">Role Mixins</tspan>
+    <tspan x="210" dy="20" font-size="12" font-weight="400" fill="#0F172A">Classifier &amp; Regressor</tspan>
+    <tspan x="210" dy="18" font-size="12" font-weight="400" fill="#0F172A">Transformer &amp; Cluster</tspan>
+    <tspan x="210" dy="20" font-size="11" font-weight="400" fill="#475569">sklearn/base.py</tspan>
+  </text>
+
+  <!-- Row 1, Col 2: Capability Tags -->
+  <rect x="445" y="95" width="310" height="120" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="600" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#1E40AF">
+    <tspan x="600" dy="0">Tags &amp; Checks</tspan>
+    <tspan x="600" dy="20" font-size="12" font-weight="400" fill="#0F172A">Tags &amp; InputTags</tspan>
+    <tspan x="600" dy="18" font-size="12" font-weight="400" fill="#0F172A">check_estimator()</tspan>
+    <tspan x="600" dy="20" font-size="11" font-weight="400" fill="#475569">_tags.py, estimator_checks.py</tspan>
+  </text>
+
+  <!-- Row 1, Col 3: Composition -->
+  <rect x="835" y="95" width="310" height="120" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="990" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="990" dy="0">Composition</tspan>
+    <tspan x="990" dy="20" font-size="12" font-weight="400" fill="#0F172A">Pipeline &amp; SearchCV</tspan>
+    <tspan x="990" dy="18" font-size="12" font-weight="400" fill="#0F172A">@available_if &amp; Frozen</tspan>
+    <tspan x="990" dy="20" font-size="11" font-weight="400" fill="#475569">pipeline.py, compose/</tspan>
+  </text>
+
+  <!-- Row 2, Col 1: Two-Tier Validation -->
+  <rect x="55" y="315" width="310" height="130" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="210" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">
+    <tspan x="210" dy="0">Two-Tier Validation</tspan>
+    <tspan x="210" dy="20" font-size="12" font-weight="400" fill="#0F172A">@_fit_context params</tspan>
+    <tspan x="210" dy="18" font-size="12" font-weight="400" fill="#0F172A">validate_data() &amp; narwhals</tspan>
+    <tspan x="210" dy="18" font-size="12" font-weight="400" fill="#0F172A">check_is_fitted() guard</tspan>
+    <tspan x="210" dy="20" font-size="11" font-weight="400" fill="#475569">validation.py</tspan>
+  </text>
+
+  <!-- Row 2, Col 2: Estimator Contract (Center Hub) -->
+  <rect x="445" y="315" width="310" height="130" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.4"/>
+  <text x="600" y="344" text-anchor="middle" font-size="15" font-weight="700" fill="#1E40AF">
+    <tspan x="600" dy="0">Estimator Contract</tspan>
+    <tspan x="600" dy="20" font-size="12" font-weight="400" fill="#0F172A">BaseEstimator &amp; __init__</tspan>
+    <tspan x="600" dy="18" font-size="12" font-weight="400" fill="#0F172A">get_params / set_params</tspan>
+    <tspan x="600" dy="18" font-size="12" font-weight="400" fill="#0F172A">clone() &amp; coef_ state</tspan>
+    <tspan x="600" dy="20" font-size="11" font-weight="400" fill="#475569">sklearn/base.py</tspan>
+  </text>
+
+  <!-- Row 2, Col 3: Metadata Routing -->
+  <rect x="835" y="315" width="310" height="130" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="990" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="990" dy="0">Metadata Routing</tspan>
+    <tspan x="990" dy="20" font-size="12" font-weight="400" fill="#0F172A">MetadataRequest</tspan>
+    <tspan x="990" dy="18" font-size="12" font-weight="400" fill="#0F172A">MetadataRouter</tspan>
+    <tspan x="990" dy="18" font-size="12" font-weight="400" fill="#0F172A">process_routing()</tspan>
+    <tspan x="990" dy="20" font-size="11" font-weight="400" fill="#475569">_metadata_requests.py</tspan>
+  </text>
+
+  <!-- Row 3, Col 1: Global Config & Output -->
+  <rect x="55" y="555" width="310" height="130" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="210" y="584" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">
+    <tspan x="210" dy="0">Config &amp; Output</tspan>
+    <tspan x="210" dy="20" font-size="12" font-weight="400" fill="#0F172A">Thread-local config</tspan>
+    <tspan x="210" dy="18" font-size="12" font-weight="400" fill="#0F172A">_SetOutputMixin</tspan>
+    <tspan x="210" dy="18" font-size="12" font-weight="400" fill="#0F172A">Pandas &amp; Polars adapters</tspan>
+    <tspan x="210" y="668" font-size="11" font-weight="400" fill="#475569">_config.py, _set_output.py</tspan>
+  </text>
+
+  <!-- Row 3, Col 2: Native & Parallel Compute -->
+  <rect x="445" y="555" width="310" height="130" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="600" y="584" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">
+    <tspan x="600" dy="0">Native Compute</tspan>
+    <tspan x="600" dy="20" font-size="12" font-weight="400" fill="#0F172A">Parallel &amp; threadpoolctl</tspan>
+    <tspan x="600" dy="18" font-size="12" font-weight="400" fill="#0F172A">Cython, Tempita &amp; OpenMP</tspan>
+    <tspan x="600" dy="18" font-size="12" font-weight="400" fill="#0F172A">Array API dispatch</tspan>
+    <tspan x="600" dy="20" font-size="11" font-weight="400" fill="#475569">parallel.py, meson.build</tspan>
+  </text>
+
+  <!-- Row 3, Col 3: Fit Callbacks -->
+  <rect x="835" y="555" width="310" height="130" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="990" y="584" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">
+    <tspan x="990" dy="0">Fit Callbacks</tspan>
+    <tspan x="990" dy="20" font-size="12" font-weight="400" fill="#0F172A">CallbackSupportMixin</tspan>
+    <tspan x="990" dy="18" font-size="12" font-weight="400" fill="#0F172A">FitCallback hooks</tspan>
+    <tspan x="990" dy="18" font-size="12" font-weight="400" fill="#0F172A">CallbackContext</tspan>
+    <tspan x="990" dy="20" font-size="11" font-weight="400" fill="#475569">sklearn/callback/</tspan>
+  </text>
+
+  <!-- ==================== CONNECTORS IN OPEN LANES ==================== -->
+
+  <!-- Role Mixins -> Tags & Checks -->
+  <line x1="365" y1="155" x2="441" y2="155" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="373" y="133" width="64" height="16" rx="3" fill="#F8FAFC"/>
+  <text x="405" y="145" text-anchor="middle" font-size="10" fill="#334155">sets tags</text>
+
+  <!-- Tags & Checks -> Composition -->
+  <line x1="755" y1="155" x2="831" y2="155" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="763" y="133" width="64" height="16" rx="3" fill="#F8FAFC"/>
+  <text x="795" y="145" text-anchor="middle" font-size="10" fill="#334155">guides</text>
+
+  <!-- Role Mixins -> Estimator Contract -->
+  <path d="M 280 215 L 280 265 L 500 265 L 500 311" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="330" y="256" width="110" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="385" y="269" text-anchor="middle" font-size="10" fill="#334155">extends via MRO</text>
+
+  <!-- Tags & Checks -> Estimator Contract -->
+  <line x1="600" y1="215" x2="600" y2="311" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="540" y="256" width="120" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="600" y="269" text-anchor="middle" font-size="10" fill="#334155">describes &amp; verifies</text>
+
+  <!-- Composition -> Estimator Contract -->
+  <path d="M 910 215 L 910 265 L 700 265 L 700 311" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="745" y="256" width="118" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="804" y="269" text-anchor="middle" font-size="10" fill="#334155">composes &amp; clones</text>
+
+  <!-- Two-Tier Validation -> Estimator Contract -->
+  <line x1="365" y1="380" x2="441" y2="380" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="373" y="358" width="64" height="16" rx="3" fill="#F8FAFC"/>
+  <text x="405" y="370" text-anchor="middle" font-size="10" fill="#334155">guards</text>
+
+  <!-- Estimator Contract -> Metadata Routing -->
+  <line x1="755" y1="380" x2="831" y2="380" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="763" y="358" width="64" height="16" rx="3" fill="#F8FAFC"/>
+  <text x="795" y="370" text-anchor="middle" font-size="10" fill="#334155">inherits</text>
+
+  <!-- Composition -> Metadata Routing -->
+  <line x1="990" y1="215" x2="990" y2="311" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="930" y="256" width="120" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="990" y="269" text-anchor="middle" font-size="10" fill="#334155">routes params via</text>
+
+  <!-- Config & Output -> Two-Tier Validation -->
+  <line x1="210" y1="555" x2="210" y2="449" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="145" y="492" width="130" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="210" y="505" text-anchor="middle" font-size="10" fill="#334155">controls skip &amp; wrap</text>
+
+  <!-- Config & Output -> Native Compute -->
+  <line x1="365" y1="620" x2="441" y2="620" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="370" y="598" width="70" height="16" rx="3" fill="#F8FAFC"/>
+  <text x="405" y="610" text-anchor="middle" font-size="10" fill="#334155">propagates</text>
+
+  <!-- Estimator Contract -> Native Compute -->
+  <line x1="600" y1="445" x2="600" y2="551" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="535" y="492" width="130" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="600" y="505" text-anchor="middle" font-size="10" fill="#334155">dispatches kernels</text>
+
+  <!-- Metadata Routing -> Fit Callbacks -->
+  <line x1="990" y1="445" x2="990" y2="551" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="925" y="492" width="130" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="990" y="505" text-anchor="middle" font-size="10" fill="#334155">routes hook metadata</text>
+
+  <!-- Estimator Contract -> Fit Callbacks -->
+  <path d="M 700 445 L 700 501 L 900 501 L 900 551" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="735" y="492" width="120" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="795" y="505" text-anchor="middle" font-size="10" fill="#334155">invokes in @_fit_context</text>
+</svg>
